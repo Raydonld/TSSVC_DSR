@@ -1,0 +1,37 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "tssvc_dsr"
+version = "0.1.0"
+description = "Inference-only open-source implementation for Two-stage and Self-supervised Voice Conversion for Zero-Shot Dysarthric Speech Reconstruction"
+readme = "README.md"
+requires-python = ">=3.10"
+license = {file = "LICENSE"}
+authors = [{name = "tssvc_dsr contributors"}]
+dependencies = [
+  "torch",
+  "torchaudio",
+  "numpy>=1.24,<2.0",
+  "scipy",
+  "librosa",
+  "soundfile",
+  "omegaconf",
+  "tqdm",
+  "transformers",
+  "resampy",
+]
+
+[project.optional-dependencies]
+retrieval = ["faiss-cpu==1.7.4"]
+
+[project.scripts]
+tssvc_dsr = "tssvc_dsr.cli:main"
+
+[tool.setuptools]
+package-dir = {"" = "src"}
+
+[tool.setuptools.packages.find]
+where = ["src"]
+include = ["tssvc_dsr*"]

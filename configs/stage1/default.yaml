@@ -1,0 +1,4 @@
+stage1:
+  topk: 4
+  cross: false
+  device: cuda

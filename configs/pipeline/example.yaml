@@ -1,0 +1,14 @@
+stage1:
+  input_root: inputs/src
+  reference_root: inputs/ref
+  output_root: outputs/stage1_knnvc
+  cross: false
+  device: cuda
+
+stage2:
+  input_root: outputs/stage1_knnvc
+  output_root: outputs/stage2_sovits
+  spk_root: inputs/spk
+  shift: 0
+  config: configs/stage2/base_nocross.yaml
+  model: checkpoints/stage2_sovits/chkpt/sovits5.0_all_nocross

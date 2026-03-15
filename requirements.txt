@@ -1,0 +1,10 @@
+torch
+torchaudio
+numpy>=1.24,<2.0
+scipy
+librosa
+soundfile
+omegaconf
+tqdm
+transformers
+resampy
